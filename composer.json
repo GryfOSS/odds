@@ -12,8 +12,9 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "ext-bcmath": "*"
+        "php": "^8.4",
+        "ext-bcmath": "*",
+        "gryfoss/int-precision-helper": "^1.1"
     },
     "autoload": {
         "psr-4": {

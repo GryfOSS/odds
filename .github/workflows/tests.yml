@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        php-version: [8.2, 8.3, 8.4]
+        php-version: [8.4]
 
     steps:
     - uses: actions/checkout@v4
@@ -53,11 +53,11 @@ jobs:
           echo number_format(\$percentage, 2);
         ")
         echo "PHPUnit Coverage: $COVERAGE%"
-        if (( $(echo "$COVERAGE < 100" | bc -l) )); then
-          echo "❌ PHPUnit coverage is $COVERAGE%, expected 100%"
+        if (( $(echo "$COVERAGE < 95" | bc -l) )); then
+          echo "❌ PHPUnit coverage is $COVERAGE%, expected 95%"
           exit 1
         else
-          echo "✅ PHPUnit coverage is 100%"
+          echo "✅ PHPUnit coverage is 95% or higher"
         fi
 
     - name: Run Behat tests

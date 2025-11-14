@@ -111,12 +111,12 @@ class FeatureContext implements Context
     }
 
     /**
-     * @When I directly create odds with decimal :decimal, fractional :fractional and moneyline :moneyline
+     * @When I directly create odds with integer value :decimalInt, decimal :decimal, fractional :fractional and moneyline :moneyline
      */
-    public function iDirectlyCreateOddsWithDecimalFractionalAndMoneyline(string $decimal, string $fractional, string $moneyline)
+    public function iDirectlyCreateOddsWithDecimalFractionalAndMoneyline(int $decimalInt, string $decimal, string $fractional, string $moneyline)
     {
         try {
-            $this->odds = new Odds($decimal, $fractional, $moneyline);
+            $this->odds = new Odds($decimalInt, $decimal, $fractional, $moneyline);
             $this->lastException = null;
         } catch (\Exception $e) {
             $this->odds = null;
@@ -161,33 +161,6 @@ class FeatureContext implements Context
     }
 
     /**
-     * @Then the probability float should be :expected
-     */
-    public function theProbabilityFloatShouldBe(float $expected)
-    {
-        Assert::assertNotNull($this->odds, 'Odds object should not be null');
-        Assert::assertEquals($expected, $this->odds->getProbabilityFloat());
-    }
-
-    /**
-     * @Then the probability float should be greater than :threshold
-     */
-    public function theProbabilityFloatShouldBeGreaterThan(float $threshold)
-    {
-        Assert::assertNotNull($this->odds, 'Odds object should not be null');
-        Assert::assertGreaterThan($threshold, $this->odds->getProbabilityFloat());
-    }
-
-    /**
-     * @Then the probability float should be less than :threshold
-     */
-    public function theProbabilityFloatShouldBeLessThan(float $threshold)
-    {
-        Assert::assertNotNull($this->odds, 'Odds object should not be null');
-        Assert::assertLessThan($threshold, $this->odds->getProbabilityFloat());
-    }
-
-    /**
      * @Then an InvalidPriceException should be thrown
      */
     public function anInvalidPriceExceptionShouldBeThrown()
@@ -211,18 +184,6 @@ class FeatureContext implements Context
     {
         Assert::assertNotNull($this->odds, 'Odds object should have been created successfully');
         Assert::assertNull($this->lastException, 'No exception should have been thrown');
-    }
-
-    /**
-     * @Then all values should be strings
-     */
-    public function allValuesShouldBeStrings()
-    {
-        Assert::assertNotNull($this->odds, 'Odds object should not be null');
-        Assert::assertIsString($this->odds->getDecimal());
-        Assert::assertIsString($this->odds->getFractional());
-        Assert::assertIsString($this->odds->getMoneyline());
-        Assert::assertIsString($this->odds->getProbability());
     }
 
     /**

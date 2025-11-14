@@ -10,7 +10,9 @@ namespace GryfOSS\Odds;
 interface OddsLadderInterface
 {
     /**
-     * Convert decimal odds to fractional using odds ladder.
+     * Convert fixed precision integer odds to fractional using odds ladder.
+     *
+     * @param int $fixedPrecisionInt The normalized integer value (decimal * 100)
      */
-    public function decimalToFractional(string $decimal): string;
+    public function decimalToFractional(int $fixedPrecisionInt): string;
 }

@@ -1,3 +1,4 @@
+@edge
 Feature: Edge Cases and Error Handling
   As a developer using the odds formatter
   I want the library to handle edge cases gracefully
@@ -46,8 +47,8 @@ Feature: Edge Cases and Error Handling
     And the probability should be "100.00"
 
   Scenario: Direct Odds construction with invalid decimal
-    When I directly create odds with decimal "0.5", fractional "1/2" and moneyline "+100"
-    Then an InvalidPriceException should be thrown with message "Invalid decimal value provided: 0.5. Min value: 1.0"
+    When I directly create odds with integer value "50", decimal "0.5", fractional "1/2" and moneyline "+100"
+    Then an InvalidPriceException should be thrown with message "Invalid fixed precision value provided: 50. Min value: 100 (representing 1.00)"
 
   Scenario: Very high decimal odds
     When I create odds from decimal "100.00"

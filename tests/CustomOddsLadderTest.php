@@ -22,54 +22,54 @@ class CustomOddsLadderTest extends TestCase
     public function testDecimalToFractionalWithCustomLadder(): void
     {
         // Test values that should map to custom ladder values
-        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional('1.20'));
-        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional('1.15')); // Should use 1.20 threshold
-        $this->assertEquals('1/4', $this->customOddsLadder->decimalToFractional('1.25'));
-        $this->assertEquals('1/3', $this->customOddsLadder->decimalToFractional('1.33'));
-        $this->assertEquals('1/2', $this->customOddsLadder->decimalToFractional('1.50'));
-        $this->assertEquals('1/1', $this->customOddsLadder->decimalToFractional('2.00'));
-        $this->assertEquals('3/2', $this->customOddsLadder->decimalToFractional('2.50'));
-        $this->assertEquals('2/1', $this->customOddsLadder->decimalToFractional('3.00'));
-        $this->assertEquals('3/1', $this->customOddsLadder->decimalToFractional('4.00'));
-        $this->assertEquals('4/1', $this->customOddsLadder->decimalToFractional('5.00'));
-        $this->assertEquals('5/1', $this->customOddsLadder->decimalToFractional('6.00'));
+        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional(120)); // 1.20
+        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional(115)); // 1.15 - Should use 1.20 threshold
+        $this->assertEquals('1/4', $this->customOddsLadder->decimalToFractional(125)); // 1.25
+        $this->assertEquals('1/3', $this->customOddsLadder->decimalToFractional(133)); // 1.33
+        $this->assertEquals('1/2', $this->customOddsLadder->decimalToFractional(150)); // 1.50
+        $this->assertEquals('1/1', $this->customOddsLadder->decimalToFractional(200)); // 2.00
+        $this->assertEquals('3/2', $this->customOddsLadder->decimalToFractional(250)); // 2.50
+        $this->assertEquals('2/1', $this->customOddsLadder->decimalToFractional(300)); // 3.00
+        $this->assertEquals('3/1', $this->customOddsLadder->decimalToFractional(400)); // 4.00
+        $this->assertEquals('4/1', $this->customOddsLadder->decimalToFractional(500)); // 5.00
+        $this->assertEquals('5/1', $this->customOddsLadder->decimalToFractional(600)); // 6.00
     }
 
     public function testDecimalToFractionalBelowFirstThreshold(): void
     {
         // Test values below the first threshold in custom ladder
-        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional('1.10'));
-        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional('1.05'));
-        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional('1.01'));
+        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional(110)); // 1.10
+        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional(105)); // 1.05
+        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional(101)); // 1.01
     }
 
     public function testDecimalToFractionalAtExactThresholds(): void
     {
         // Test exact threshold values
-        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional('1.20'));
-        $this->assertEquals('1/4', $this->customOddsLadder->decimalToFractional('1.25'));
-        $this->assertEquals('1/3', $this->customOddsLadder->decimalToFractional('1.33'));
-        $this->assertEquals('1/2', $this->customOddsLadder->decimalToFractional('1.50'));
-        $this->assertEquals('1/1', $this->customOddsLadder->decimalToFractional('2.00'));
+        $this->assertEquals('1/5', $this->customOddsLadder->decimalToFractional(120)); // 1.20
+        $this->assertEquals('1/4', $this->customOddsLadder->decimalToFractional(125)); // 1.25
+        $this->assertEquals('1/3', $this->customOddsLadder->decimalToFractional(133)); // 1.33
+        $this->assertEquals('1/2', $this->customOddsLadder->decimalToFractional(150)); // 1.50
+        $this->assertEquals('1/1', $this->customOddsLadder->decimalToFractional(200)); // 2.00
     }
 
     public function testDecimalToFractionalBetweenThresholds(): void
     {
         // Test values between thresholds
-        $this->assertEquals('1/4', $this->customOddsLadder->decimalToFractional('1.24'));
-        $this->assertEquals('1/3', $this->customOddsLadder->decimalToFractional('1.32'));
-        $this->assertEquals('1/2', $this->customOddsLadder->decimalToFractional('1.45'));
-        $this->assertEquals('1/1', $this->customOddsLadder->decimalToFractional('1.90'));
-        $this->assertEquals('3/2', $this->customOddsLadder->decimalToFractional('2.40'));
+        $this->assertEquals('1/4', $this->customOddsLadder->decimalToFractional(124)); // 1.24
+        $this->assertEquals('1/3', $this->customOddsLadder->decimalToFractional(132)); // 1.32
+        $this->assertEquals('1/2', $this->customOddsLadder->decimalToFractional(145)); // 1.45
+        $this->assertEquals('1/1', $this->customOddsLadder->decimalToFractional(190)); // 1.90
+        $this->assertEquals('3/2', $this->customOddsLadder->decimalToFractional(240)); // 2.40
     }
 
     public function testDecimalToFractionalFallbackForHighOdds(): void
     {
         // Test values that exceed the custom ladder (should use fallback conversion)
-        $this->assertEquals('6/1', $this->customOddsLadder->decimalToFractional('7.00'));
-        $this->assertEquals('9/1', $this->customOddsLadder->decimalToFractional('10.00'));
-        $this->assertEquals('19/1', $this->customOddsLadder->decimalToFractional('20.00'));
-        $this->assertEquals('49/1', $this->customOddsLadder->decimalToFractional('50.00'));
+        $this->assertEquals('6/1', $this->customOddsLadder->decimalToFractional(700)); // 7.00
+        $this->assertEquals('9/1', $this->customOddsLadder->decimalToFractional(1000)); // 10.00
+        $this->assertEquals('19/1', $this->customOddsLadder->decimalToFractional(2000)); // 20.00
+        $this->assertEquals('49/1', $this->customOddsLadder->decimalToFractional(5000)); // 50.00
     }
 
     public function testCustomLadderStructure(): void
@@ -107,17 +107,5 @@ class CustomOddsLadderTest extends TestCase
         $this->assertInstanceOf(\GryfOSS\Odds\OddsLadderInterface::class, $this->customOddsLadder);
     }
 
-    public function testStringIntConversionsInherited(): void
-    {
-        // Test that inherited protected methods work correctly
-        $reflection = new \ReflectionClass($this->customOddsLadder);
 
-        $stringToIntMethod = $reflection->getMethod('stringToInt');
-        $stringToIntMethod->setAccessible(true);
-        $this->assertEquals(200, $stringToIntMethod->invoke($this->customOddsLadder, '2.00'));
-
-        $intToStringMethod = $reflection->getMethod('intToString');
-        $intToStringMethod->setAccessible(true);
-        $this->assertEquals('2.00', $intToStringMethod->invoke($this->customOddsLadder, 200));
-    }
 }
