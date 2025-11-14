@@ -84,4 +84,12 @@ final class Odds
     {
         return $this->probability;
     }
+
+    public function compare(Odds $other): int {
+        return $this->fixedPrecisionOdds <=> $other->fixedPrecisionOdds;
+    }
+
+    public function equals(Odds $other): bool {
+        return $this->fixedPrecisionOdds === $other->fixedPrecisionOdds;
+    }
 }

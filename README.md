@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/gryfoss/odds/workflows/Tests/badge.svg)](https://github.com/gryfoss/odds/actions)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/gryfoss/odds/actions)
-[![PHP Version](https://img.shields.io/badge/php-8.2%2B-blue)](https://php.net)
+[![PHP Version](https://img.shields.io/badge/php-8.4%2B-blue)](https://php.net)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 PHP package for dealing with different formats of betting odds: decimal (European), fractional (British), and moneyline (American).
@@ -11,11 +11,12 @@ PHP package for dealing with different formats of betting odds: decimal (Europea
 
 This library has been completely redesigned with:
 
-- **Immutable `Odds` class** containing all formats and probability
+- **Immutable `Odds` class** containing all formats and probability (not meant for direct instantiation - use `OddsFactory`)
 - **`OddsFactory`** with dependency injection for conversion strategies
 - **String-based decimals** for precision and security (no more float issues!)
 - **bcmath calculations** for exact mathematical operations
 - **Extensible odds ladder system** via interfaces
+- **Fixed precision integer support** for performance-critical applications
 
 ## Features
 
@@ -28,7 +29,7 @@ This library has been completely redesigned with:
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.4+ (required for bcmath precision functions)
 - bcmath extension (standard in most installations)
 - Composer
 
@@ -53,7 +54,7 @@ $odds = $factory->fromDecimal('2.50');
 echo $odds->getDecimal();     // "2.50"
 echo $odds->getFractional();  // "3/2"
 echo $odds->getMoneyline();   // "+150"
-echo $odds->getProbability(); // "40.00"
+echo $odds->getProbability(); // 40 (integer percentage)
 ```
 
 ## Usage Examples
@@ -71,6 +72,9 @@ $odds = $factory->fromFractional(3, 4);
 
 // From moneyline
 $odds = $factory->fromMoneyline('-133');
+
+// From fixed precision integer (advanced usage)
+$odds = $factory->fromFixedPrecision(250); // Represents 2.50
 ```
 
 ### With Odds Ladder
@@ -107,6 +111,23 @@ $odds = $factory->fromDecimal('1.90');
 echo $odds->getFractional(); // "evens"
 ```
 
+### Working with Fixed Precision Integers
+
+For performance-critical applications, you can work directly with fixed precision integers (decimal * 100):
+
+```php
+$factory = new OddsFactory();
+
+// Create from already prepared integer (2.50 = 250)
+$odds = $factory->fromFixedPrecision(250);
+echo $odds->getDecimal();           // "2.50"
+echo $odds->getFixedPrecisionOdds(); // 250
+
+// Useful for database storage or API responses
+$integerOdds = $odds->getFixedPrecisionOdds(); // Store as integer
+$restoredOdds = $factory->fromFixedPrecision($integerOdds); // Restore later
+```
+
 ## Migration from old `odds-formatter`.
 
 See [STRING_DECIMAL_GUIDE.md](STRING_DECIMAL_GUIDE.md) for detailed migration instructions.
@@ -114,8 +135,9 @@ See [STRING_DECIMAL_GUIDE.md](STRING_DECIMAL_GUIDE.md) for detailed migration in
 **Key Changes:**
 - Use `OddsFactory` instead of individual odd classes
 - Pass decimals as strings: `'2.50'` instead of `2.50`
-- All return values are strings for precision
+- All return values are strings for precision (except `getProbability()` which returns integer)
 - Single `Odds` object contains all formats
+- `Odds` class is immutable and should not be instantiated directly
 
 ## Documentation
 
