@@ -84,7 +84,7 @@ final class OddsFactory
         // decimal = (numerator / denominator) + 1
         // Using bcmath for precise calculation
         $decimal = bcadd(bcdiv((string) $numerator, (string) $denominator, 4), '1', 4);
-        $decimal = $this->bcRound($decimal, self::DECIMAL_PRECISION);
+        $decimal = bcround($decimal, self::DECIMAL_PRECISION);
         $decimalInt = IntPrecisionHelper::fromString($decimal);
         $fractional = $numerator.'/'.$denominator;
         $moneyline = $this->decimalToMoneyline($decimalInt);
@@ -186,7 +186,7 @@ final class OddsFactory
         }
 
         // Round to 2 decimal places
-        $roundedValue = $this->bcRound($value, self::DECIMAL_PRECISION);
+        $roundedValue = bcround($value, self::DECIMAL_PRECISION);
 
         return $this->formatMoneyline($roundedValue);
     }
@@ -207,7 +207,7 @@ final class OddsFactory
         }
 
         // Round to 2 decimal places using bcmath
-        return $this->bcRound($decimal, self::DECIMAL_PRECISION);
+        return bcround($decimal, self::DECIMAL_PRECISION);
     }
 
     /**
@@ -228,7 +228,7 @@ final class OddsFactory
         }
 
         // Format with proper decimal places using bcmath
-        $rounded = $this->bcRound($value, self::DECIMAL_PRECISION);
+        $rounded = bcround($value, self::DECIMAL_PRECISION);
 
         // Ensure it has exactly 2 decimal places if it's not a whole number
         if (false === mb_strpos($rounded, '.')) {
@@ -238,27 +238,5 @@ final class OddsFactory
         }
 
         return $sign.$rounded;
-    }
-
-    /**
-     * Round a bcmath number to specified decimal places.
-     *
-     * @todo in the future replace with native bcround
-     */
-    private function bcRound(string $number, int $precision): string
-    {
-        $factor = bcpow('10', (string) $precision, 0);
-        $multiplied = bcmul($number, $factor, $precision + 1);
-
-        // Proper rounding for both positive and negative numbers
-        if (bccomp($multiplied, '0', $precision + 1) >= 0) {
-            $rounded = bcadd($multiplied, '0.5', $precision + 1);
-        } else {
-            $rounded = bcsub($multiplied, '0.5', $precision + 1);
-        }
-
-        $truncated = bcdiv($rounded, '1', 0);
-
-        return bcdiv($truncated, $factor, $precision);
     }
 }

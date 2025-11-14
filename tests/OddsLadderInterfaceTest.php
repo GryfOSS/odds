@@ -29,23 +29,23 @@ class OddsLadderInterfaceTest extends TestCase
         // Check method signature
         $parameters = $method->getParameters();
         $this->assertCount(1, $parameters);
-        $this->assertEquals('decimal', $parameters[0]->getName());
+        $this->assertEquals('fixedPrecisionInt', $parameters[0]->getName());
         $this->assertTrue($parameters[0]->hasType());
-        $this->assertEquals('string', $parameters[0]->getType()->getName());
+        $this->assertEquals('int', $parameters[0]->getType()->getName());
     }
 
     public function testInterfaceCanBeImplemented(): void
     {
         // Create an anonymous implementation to test the interface
         $implementation = new class implements OddsLadderInterface {
-            public function decimalToFractional(string $decimal): string
+            public function decimalToFractional(int $fixedPrecisionInt): string
             {
                 return '1/1'; // Simple implementation for testing
             }
         };
 
         $this->assertInstanceOf(OddsLadderInterface::class, $implementation);
-        $this->assertEquals('1/1', $implementation->decimalToFractional('2.00'));
+        $this->assertEquals('1/1', $implementation->decimalToFractional(200)); // 2.00 as fixed precision int
     }
 
     public function testConcreteClassesImplementInterface(): void
