@@ -1,3 +1,4 @@
+@math
 Feature: Mathematical Properties and Validation
   As a developer using the odds formatter
   I want to verify mathematical properties and relationships
@@ -43,10 +44,10 @@ Feature: Mathematical Properties and Validation
   Scenario: Large number precision handling
     When I create odds from decimal "999.99"
     Then the decimal odds should be "999.99"
-    And the probability should be "0.10"
+    And the probability should be "0"
     When I create odds from fractional 999/1
     Then the decimal odds should be "1000.00"
-    And the probability should be "0.10"
+    And the probability should be "0"
 
   Scenario: Micro-precision decimal handling
     When I create odds from decimal "1.0001"

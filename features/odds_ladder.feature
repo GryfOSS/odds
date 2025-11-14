@@ -1,3 +1,4 @@
+@ladder
 Feature: Odds Ladder Integration
   As a developer using the odds formatter
   I want to use different odds ladders for fractional conversion

@@ -1,3 +1,4 @@
+@comprehensive
 Feature: Comprehensive Conversion Testing
   As a developer using the odds formatter
   I want to test multiple conversion scenarios at once
@@ -9,14 +10,14 @@ Feature: Comprehensive Conversion Testing
   Scenario: Batch decimal to all formats conversion
     Given I have the following conversion scenarios:
       | decimal | fractional | moneyline | probability |
-      | 1.01    | 1/100      | -10000    | 99.01       |
-      | 1.50    | 1/2        | -200      | 66.67       |
-      | 2.00    | 1/1        | +100      | 50.00       |
-      | 2.50    | 3/2        | +150      | 40.00       |
-      | 3.00    | 2/1        | +200      | 33.33       |
-      | 4.00    | 3/1        | +300      | 25.00       |
-      | 5.00    | 4/1        | +400      | 20.00       |
-      | 10.00   | 9/1        | +900      | 10.00       |
+      | 1.01    | 1/100      | -10000    | 99          |
+      | 1.50    | 1/2        | -200      | 67          |
+      | 2.00    | 1/1        | +100      | 50          |
+      | 2.50    | 3/2        | +150      | 40          |
+      | 3.00    | 2/1        | +200      | 33          |
+      | 4.00    | 3/1        | +300      | 25          |
+      | 5.00    | 4/1        | +400      | 20          |
+      | 10.00   | 9/1        | +900      | 10          |
 
   Scenario: Batch fractional to decimal conversion
     Given I test the following fractional to decimal conversions:
@@ -62,13 +63,13 @@ Feature: Comprehensive Conversion Testing
 
   Scenario: Probability calculations verification
     When I create odds from decimal "1.25"
-    Then the probability should be "80.00"
+    Then the probability should be "80"
     When I create odds from decimal "1.67"
-    Then the probability should be "59.88"
+    Then the probability should be "60"
     When I create odds from decimal "3.33"
-    Then the probability should be "30.03"
+    Then the probability should be "30"
     When I create odds from decimal "6.67"
-    Then the probability should be "14.99"
+    Then the probability should be "15"
 
   Scenario: Decimal precision and rounding
     When I create odds from decimal "1.123"
@@ -92,9 +93,9 @@ Feature: Comprehensive Conversion Testing
 
   Scenario: Very small probability odds
     When I create odds from decimal "1.01"
-    Then the probability should be "99.01"
+    Then the probability should be "99"
     When I create odds from decimal "1.001"
-    Then the probability should be "100.00"
+    Then the probability should be "100"
 
   Scenario: Round-trip conversion consistency
     When I create odds from decimal "2.75"

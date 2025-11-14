@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace GryfOSS\Odds;
 
+use GryfOSS\Formatter\IntPrecisionHelper;
+
 /**
  * Base odds ladder implementation with configurable lookup table.
  */
@@ -13,21 +15,20 @@ class OddsLadder implements OddsLadderInterface
     private const SCALE_FACTOR = 100; // For integer calculations
 
     /**
-     * Convert decimal odds to fractional using odds ladder lookup.
+     * Convert fixed precision integer odds to fractional using odds ladder lookup.
      */
-    public function decimalToFractional(string $decimal): string
+    public function decimalToFractional(int $fixedPrecisionInt): string
     {
-        $decimalInt = $this->stringToInt($decimal);
         $ladder = $this->getLadder();
 
         foreach ($ladder as $thresholdInt => $value) {
-            if ($decimalInt <= $thresholdInt) {
+            if ($fixedPrecisionInt <= $thresholdInt) {
                 return $value;
             }
         }
 
         // Fallback for high odds
-        return $this->fallbackConversion($decimal);
+        return $this->fallbackConversion($fixedPrecisionInt);
     }
 
     /**
@@ -89,32 +90,13 @@ class OddsLadder implements OddsLadderInterface
     /**
      * Fallback conversion for odds not in the ladder.
      */
-    protected function fallbackConversion(string $decimal): string
+    protected function fallbackConversion(int $fixedPrecisionInt): string
     {
         // For high odds, return (decimal - 1)/1
+        // Convert to decimal first: fixedPrecisionInt / 100, then subtract 1
+        $decimal = IntPrecisionHelper::toView($fixedPrecisionInt, self::DECIMAL_PRECISION);
         $numerator = bcsub($decimal, '1', 0);
         return $numerator . '/1';
     }
 
-    /**
-     * Convert string decimal to integer (multiply by 100).
-     * E.g., "2.50" -> 250
-     */
-    protected function stringToInt(string $decimal): int
-    {
-        // Use bcmath to multiply by scale factor and round properly
-        $scaled = bcmul($decimal, (string)self::SCALE_FACTOR, 2);
-        // Add 0.5 for proper rounding before converting to int
-        $rounded = bcadd($scaled, '0.5', 2);
-        return (int)bcdiv($rounded, '1', 0);
-    }
-
-    /**
-     * Convert integer back to string decimal (divide by 100).
-     * E.g., 250 -> "2.50"
-     */
-    protected function intToString(int $value): string
-    {
-        return number_format($value / self::SCALE_FACTOR, self::DECIMAL_PRECISION, '.', '');
-    }
 }
